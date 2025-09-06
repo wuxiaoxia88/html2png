@@ -1,0 +1,133 @@
+{
+  "name": "html2png",
+  "version": "1.0.1",
+  "description": "专业的HTML知识卡片转PNG/JPEG图片桌面应用程序，支持可视化预览、精确选择和批量导出",
+  "main": "dist/main/main.js",
+  "homepage": "https://github.com/wuxiaoxia88/html2png#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wuxiaoxia88/html2png.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wuxiaoxia88/html2png/issues"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "npm run build:vite && npm run build:electron",
+    "build:vite": "vite build",
+    "build:electron": "tsc -p tsconfig.main.json && tsc src/main/preload.ts --outDir dist/main --target ES2020 --module CommonJS",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "pack": "npm run build && electron-builder --dir",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist release",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "html",
+    "png", 
+    "jpeg",
+    "screenshot",
+    "image",
+    "conversion",
+    "electron",
+    "playwright",
+    "desktop",
+    "app",
+    "知识卡片",
+    "图片转换",
+    "批量处理",
+    "可视化",
+    "社媒分发"
+  ],
+  "author": {
+    "name": "wuxiaoxia88",
+    "url": "https://github.com/wuxiaoxia88"
+  },
+  "contributors": [
+    {
+      "name": "Claude Code",
+      "url": "https://claude.ai"
+    }
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "build": {
+    "appId": "com.html2png.app",
+    "productName": "HTML2PNG",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "!node_modules/@types/**/*",
+      "!node_modules/**/test/**/*",
+      "!node_modules/**/tests/**/*",
+      "!node_modules/**/*.test.js",
+      "!node_modules/**/*.spec.js"
+    ],
+    "extraMetadata": {
+      "version": "1.0.0",
+      "description": "专业的HTML转PNG/JPEG工具，支持可视化预览、精确裁切和样式编辑"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "${productName}_v${version}_${arch}.${ext}",
+      "publisherName": "HTML2PNG Team",
+      "sign": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HTML2PNG"
+    },
+    "portable": {
+      "artifactName": "${productName}_v${version}_Portable_${arch}.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.graphics-design"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

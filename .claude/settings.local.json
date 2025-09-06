@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(npm --version)",
+      "Bash(mkdir:*)",
+      "Bash(npm install)",
+      "Bash(npx playwright install:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npm run build:electron:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npx electron:*)",
+      "Bash(npm run build:*)",
+      "Bash(taskkill:*)",
+      "Bash(\"taskkill\" /PID 43956 /F)",
+      "Bash(npm run dist:*)",
+      "Bash(powershell:*)",
+      "Bash(start HTML2PNG.exe)",
+      "Bash(copy:*)",
+      "Bash(npx asar pack:*)",
+      "Bash(HTML2PNG.exe)",
+      "Bash(xcopy:*)",
+      "Bash(cp:*)",
+      "Bash(rm:*)",
+      "Bash(set CSC_IDENTITY_AUTO_DISCOVERY=false)",
+      "Bash(electron-builder build:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": []
+  }
+}
